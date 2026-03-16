@@ -39,6 +39,41 @@ const PRESETS = [
     imageUrl:
       'https://runway-static-assets.s3.us-east-1.amazonaws.com/calliope-demo/presets-3-3/Dev-Avatar-4.png',
   },
+  {
+    id: 'game-character',
+    name: 'Kai',
+    subtitle: 'Game Character',
+    imageUrl:
+      'https://runway-static-assets.s3.us-east-1.amazonaws.com/calliope-demo/presets-3-3/InApp_Avatar_1.png',
+  },
+  {
+    id: 'game-character-man',
+    name: 'Rex',
+    subtitle: 'Game Character',
+    imageUrl:
+      'https://runway-static-assets.s3.us-east-1.amazonaws.com/calliope-demo/presets-3-3/InApp_Avatar_3.png',
+  },
+  {
+    id: 'influencer',
+    name: 'Jade',
+    subtitle: 'Influencer',
+    imageUrl:
+      'https://runway-static-assets.s3.us-east-1.amazonaws.com/calliope-demo/presets-3-3/InApp_Avatar_5.png',
+  },
+  {
+    id: 'tennis-coach',
+    name: 'Ace',
+    subtitle: 'Tennis Coach',
+    imageUrl:
+      'https://runway-static-assets.s3.us-east-1.amazonaws.com/calliope-demo/presets-3-3/InApp_Avatar_6.png',
+  },
+  {
+    id: 'human-resource',
+    name: 'Dana',
+    subtitle: 'Human Resources',
+    imageUrl:
+      'https://runway-static-assets.s3.us-east-1.amazonaws.com/calliope-demo/presets-3-3/InApp_Avatar_7.png',
+  },
 ];
 
 const CUSTOM_OPTION = '__custom__';
@@ -208,6 +243,13 @@ export default function DualAvatarPage() {
       room1.on(RoomEvent.TrackSubscribed, (track) => {
         if (track.kind === Track.Kind.Video && video1Ref.current) {
           track.attach(video1Ref.current);
+
+          // Avatar 1 video just arrived — it's actually streaming now.
+          // Start the 5-second silence window from THIS moment so
+          // avatar 1 can greet uninterrupted.
+          setTimeout(() => {
+            avatar2Gain.gain.setValueAtTime(1, audioContext.currentTime);
+          }, 5000);
         }
         if (track.kind === Track.Kind.Audio) {
           const audioEl = track.attach();
@@ -278,12 +320,6 @@ export default function DualAvatarPage() {
         true,
       );
       await room1.localParticipant.publishTrack(room1Track);
-
-      // After 5 seconds, open avatar 2's audio path into room 1
-      // so avatar 1 can finish its greeting uninterrupted
-      setTimeout(() => {
-        avatar2Gain.gain.setValueAtTime(1, audioContext.currentTime);
-      }, 5000);
 
       setPhase('active');
       setStatusText('Waiting for avatars to start...');
@@ -481,6 +517,13 @@ export default function DualAvatarPage() {
           </>
         )}
       </div>
+
+      <footer className="credit">
+        <a href="https://github.com/genekogan/avatar-duet" target="_blank" rel="noopener noreferrer">
+          code
+        </a>
+        <a href="https://x.com/genekogan" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabIndex={-1} style={{ position: 'absolute', opacity: 0, pointerEvents: 'auto', width: 1, height: 1, overflow: 'hidden' }}>@genekogan</a>
+      </footer>
     </main>
   );
 }

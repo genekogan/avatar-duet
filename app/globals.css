@@ -294,6 +294,21 @@ body {
   color: var(--danger);
 }
 
+/* Credit */
+.credit {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.credit a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.credit a:hover {
+  color: var(--foreground);
+}
+
 /* Responsive */
 @media (max-width: 700px) {
   .stage {
